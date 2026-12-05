@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@openmouse/keyboard-protocol": "1.10.0",
-    "@openmouse/protocol": "git+https://github.com/p4block/mouse-protocol.git#47b5cb5bf9703fc56ebb0f8c90b109d182a112f3",
+    "@openmouse/protocol": "git+https://github.com/p4block/mouse-protocol.git#738ca51314e5a47b4c68623fe096257933f1956c",
     "lucide-react": "^1.43.0",
     "posthog-js": "^1.438.17",
     "preact": "^10.29.8"
