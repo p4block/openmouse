@@ -3591,10 +3591,14 @@ async function sidebarEntries(devices: HIDDevice[]): Promise<SidebarDevice[]> {
       continue;
     }
     const status = deviceStatuses.get(device);
+    // The vendor identifies this wired interface before it has live settings.
+    const wiredDeluxName = device.vendorId === 0x1d57 && device.productId === 0xfa24
+      ? "Delux M900 Pro Ultra-light (Wired)" : undefined;
     // A mouse not opened since the reload keeps the name it last reported,
     // rather than its receiver's ("SCYROX 8K Dongle", "USB Receiver").
     const name = status?.name
       ?? status?.ui?.defaultDisplayName
+      ?? wiredDeluxName
       ?? rememberedDeviceName(device)
       ?? (C().isEggWeClient(client)
         ? C().EGG_WE_DISPLAY_NAME
